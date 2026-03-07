@@ -18,3 +18,6 @@ LuxoraStay is a simple full-stack hotel booking web application.
 
 ## Author
 Pragati Shidodkar
+## Project Screenshot
+
+![LuxoraStay Screenshot](images/hotel.png)
