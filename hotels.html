@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Hotels</title>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<h1>Available Hotels</h1>
+
+<div id="hotelList"></div>
+
+<script>
+
+fetch("http://localhost:5000/hotels")
+
+.then(res => res.json())
+
+.then(data => {
+
+let output = ""
+
+data.forEach(hotel => {
+
+output += `
+
+<div class="hotel">
+
+<h3>${hotel.name}</h3>
+
+<p>City: ${hotel.city}</p>
+
+<p>Price: ₹${hotel.price}</p>
+
+<a href="booking.html">Book Now</a>
+
+</div>
+
+`
+
+})
+
+document.getElementById("hotelList").innerHTML = output
+
+})
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Booking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<h2>Book Your Hotel</h2>
+
+<form id="bookingForm">
+
+<input type="text" placeholder="Name" required>
+
+<input type="email" placeholder="Email" required>
+
+<label>Check In</label>
+<input type="date">
+
+<label>Check Out</label>
+<input type="date">
+
+<button>Confirm Booking</button>
+
+</form>
+
+<script>
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e){
+
+e.preventDefault()
+
+fetch("http://localhost:5000/booking",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+name:"test user"
+})
+
+})
+
+.then(res => res.json())
+.then(data => alert(data.message))
+
+})
+
+</script>
+
+</body>
+</html>
